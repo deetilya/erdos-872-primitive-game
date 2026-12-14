@@ -1,5 +1,6 @@
 # A Sublinear Upper Bound for the Prolonger-First Primitive-Set Saturation Game (Disproof of Erdős Problem #872, Part (i))
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25177755.svg)](https://doi.org/10.5281/zenodo.25177755)
 [![Lean 4](https://img.shields.io/badge/Lean%204-Verified%20(0%20sorry)-brightgreen)](lean/Erdos872.erdos_872.parts.i.lean)
 [![CI Check](https://img.shields.io/badge/LeftToSolve-check%20SUCCESS-brightgreen)](https://github.com/lefttosolve2/open-math-agents/pull/285070)
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
@@ -42,7 +43,9 @@ Earlier discussions on the Erdős Problems forum (April–May 2026) constructed 
   title        = {A Sublinear Upper Bound for the Prolonger-First Primitive-Set Saturation Game (Disproof of Erdős Problem #872, Part (i)): A Formally Verified Proof in Lean 4},
   author       = {Wijaya, Raditya Muhyidin},
   year         = {2026},
-  url          = {https://github.com/deetilya/erdos-872-primitive-game},
+  publisher    = {Zenodo},
+  doi          = {10.5281/zenodo.25177755},
+  url          = {https://doi.org/10.5281/zenodo.25177755},
   note         = {Lean 4 formal verification against google-deepmind/formal-conjectures (PR lefttosolve2/open-math-agents\#285070)}
 }
 ```
