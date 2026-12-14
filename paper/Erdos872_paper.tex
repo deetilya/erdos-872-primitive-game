@@ -1,0 +1,325 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title[Sublinear Bound for Erd\H{o}s Problem \#872(i)]{A Sublinear Upper Bound for the Prolonger-First Primitive-Set Saturation Game (Disproof of Erd\H{o}s Problem \#872, Part~(i))}
+\author{Raditya Muhyidin Wijaya}
+\date{December 14, 2026}
+
+\begin{document}
+
+\begin{abstract}
+In the primitive-set saturation game on $\{2,\ldots,n\}$, Prolonger and Shortener alternate selecting integers so that the claimed set remains primitive (no chosen integer divides another), with Prolonger maximizing and Shortener minimizing the final cardinality $L(n)$. Erd\H{o}s Problem~\#872, Part~(i), asks whether there exists $\varepsilon > 0$ such that $L(n) \ge \varepsilon n$ for all sufficiently large $n$. We disprove this conjecture by proving $L(n) = o(n)$: for every integer $K \ge 2$, there is an explicit threshold $N_K$ such that $K L(n) \le 8n$ for all $n \ge N_K$. Shortener plays the least legal member of the divisor family $D = \{2 \le d \le n : d P^-(d) > n\}$, whose multiple sets are pairwise nested or disjoint; a turn-by-turn charging invariant bounds the total $D$-incidences along any play by $4n$, while an elementary disjoint-prime-block variance estimate shows that at most $4n/K$ integers in $[1,n]$ have fewer than $K$ divisors in $D$. The complete disproof has been formally verified in Lean~4 (\texttt{proofs/Erdos872.erdos\_872.parts.i.lean}, 42,821 bytes, 978 lines, 0~\texttt{sorry}s, 0~warnings, standard axioms only; \texttt{lefttosolve2/open-math-agents\#285070}, receipt~\texttt{seq=94182}).
+\end{abstract}
+
+\maketitle
+
+\section*{Main Result}
+\begin{theorem}[Disproof of Erd\H{o}s Problem \#872, Part~(i)]
+Let $L(n)$ denote the Prolonger-first minimax length of the primitive-set saturation game on $\{2,\ldots,n\}$. For every integer $K \ge 2$, there exists an explicit integer $N_K$ such that $K L(n) \le 8n$ for every $n \ge N_K$. Consequently, $L(n) = o(n)$ as $n \to \infty$, and there does not exist $\varepsilon > 0$ such that $L(n) \ge \varepsilon n$ eventually.
+\end{theorem}
+
+
+\section{A family of nested or disjoint sets of multiples}
+
+
+For fixed \(n\) let
+\[
+D=\{2\le d\le n : d\,P^-(d)>n\},\qquad
+B_d=\{y\in[1,n]: d\mid y\},\qquad w_d=|B_d|=\lfloor n/d\rfloor ,
+\]
+where \(P^-(d)\) is the smallest prime divisor of \(d\) and all intervals in the argument are integer intervals. Write
+\[
+h_n(y)=|\{d\in D:d\mid y\}|.
+\]
+
+If \(d<e\) belong to \(D\) and \(y\in B_d\cap B_e\), put \(g=\gcd(d,e)\).
+Then \(d/g\mid y/e\) and
+\[
+y/e\le n/e < n/d < P^-(d).
+\]
+Every divisor of \(d\) exceeding one is at least \(P^-(d)\), hence \(d/g=1\).
+So \(d\mid e\). In particular the \(D\)-divisors of any one \(y\) are a divisibility
+chain. In increasing order each is at least twice the preceding one, so the
+sum of \(w_d\) over any nonempty subchain with least element \(a\) is at most \(2w_a\).
+Indeed \(w_e\le w_d/2\) if \(d\mid e\) and \(d<e\).
+
+
+\section{Shortener's strategy and a uniform bound on incidences}
+
+
+On each Shortener turn take the **least currently legal member of \(D\)**, if
+any. Otherwise take any legal move, say the least. If no move is legal the
+play ends. Prolonger moves first and is unrestricted.
+
+Write \(A\) for the final set of moves and \(S\) for those moves of Shortener
+that belong to \(D\). Since \(A\) is primitive, the sets \(B_s\) for \(s\in S\)
+are pairwise disjoint by Section 1. Therefore
+\[
+\sum_{s\in S}w_s\le n.
+\]
+
+For each \(d\in D\) dividing some member of \(A\), assign \(d\) to the \textbf{first}
+move \(y\) that is a multiple of \(d\). Immediately before that move, and at
+every earlier stage, \(d\) is legal. Indeed, by the choice of the first move
+no earlier move is a multiple of \(d\), and a prior move dividing \(d\) would
+divide \(y\), contrary to the legality of the play. This also shows that \(d\)
+has not been removed from the pool. Let \(F_y\) consist of the divisors assigned
+to the move \(y\). It is a subchain as in Section 1.
+
+\begin{itemize}
+  \item At a Shortener move \(y\) with \(F_y\ne\varnothing\), every \(d\in F_y\) is a
+  legal member of \(D\) with \(d\le y\). Minimality forces \(d=y\in S\).
+  Thus all Shortener moves together are assigned total weight at most \(n\).
+  \item At the \textbf{first} Prolonger move the total assigned weight is at most
+  \(2\lfloor n/2\rfloor\le n\), since every element of \(D\) is at least two.
+  \item At any \textbf{later} Prolonger move \(y\) with \(F_y\ne\varnothing\), write
+  \(a=\min F_y\). The immediately preceding Shortener move \(s\) was taken
+  when \(a\) was legal, so \(s\in S\) and \(s\le a\). Therefore the assigned
+  weight is at most \(2w_a\le2w_s\). Each preceding Shortener move pays
+  for at most one such Prolonger move. These weights total at most \(2n\).
+\end{itemize}
+
+Now each \(d\) assigned in the play divides at most \(w_d\) members of \(A\).
+Summing these contributions gives the crucial bound
+\[
+\boxed{\displaystyle \sum_{y\in A}h_n(y)\le
+ \sum_{y\in A}\sum_{d\in F_y}w_d\le4n.} \tag{1}
+\]
+This holds for every legal play following the strategy, even for a prefix.
+In particular the first turn and the case where Shortener runs out of legal
+members of \(D\) are both covered. The boards \(n=0,1\) are empty.
+
+
+\section{Almost all integers have many such divisors}
+
+
+We prove an elementary finite version. For every integer \(K\ge2\) there is
+\(N_K\) such that for every \(n\ge N_K\),
+\[
+|\{1\le y\le n:h_n(y)<K\}|\le 4n/K. \tag{2}
+\]
+All probability below refers to a uniform residue class modulo a \textbf{fixed finite}
+squarefree modulus depending on \(K\). There are no uniform-in-\(n\) independence assumptions.
+
+
+\subsection{Ingredients}
+
+
+For integer \(t\ge2\) let \(H_t=\sum_{j=1}^t 1/j\). The elementary bounds
+\[
+\sum_{p\le t}\frac{\log p}{p}\le 2\log t,\qquad
+\prod_{p\le t}(1-1/p)\le 1/H_t \tag{3}
+\]
+use primes as indices. For the first, \(\lfloor t/p\rfloor\ge t/(2p)\)
+and \(\sum_{p\le t}\lfloor t/p\rfloor\log p\le\log(t!)\le t\log t\),
+by counting prime divisors of each integer. For the second, expand the
+reciprocal product into geometric series and retain the terms \(1/j\)
+for \(1\le j\le t\). Truncating each series at exponent \(t\) already suffices.
+Also \(H_{2^b}\ge1+b/2\) by splitting at powers of two.
+
+
+\subsection{Disjoint blocks of primes}
+
+
+Set \(r=2^{83}K\), \(M_0=1\). For \(1\le i\le r\) define integers recursively,
+writing \(M=M_{i-1}\), by
+\[
+x_i=2^{8M}K^2 M!,\qquad M_i=x_i^{10}.
+\]
+Put \(Q=\prod_{p\le M_r}p\) and \(N_K=K(Q+M_r+1)\).
+These constants are intentionally large so only elementary inequalities are needed.
+
+For a uniform \(y\) modulo \(Q\) the indicators of \(p\mid y\) are independent
+Bernoulli variables with means \(1/p\) by the Chinese remainder theorem. In
+block \(i\), abbreviate \(x=x_i\) and set
+\[
+R_i=\prod_{\substack{M<p\le x\\p\mid y}}p.
+\]
+Call the block successful if \(1<R_i\le x^8\) and no prime \(x<p\le x^{10}\)
+divides \(y\). The following bounds hold in every block.
+
+\begin{enumerate}
+  \item \(\Pr(R_i=1)\le M/H_x\le1/4\). Indeed
+  \(\prod_{p\le M}(1-1/p)\ge\prod_{j=2}^{M}(1-1/j)=1/M\),
+  with the empty product allowed, and \(H_x\ge 1+4M\). Apply (3) to the
+  product through \(x\) and divide by the product through \(M\).
+  \item \(\mathbb E\log R_i=\sum_{M<p\le x}(\log p)/p\le 2\log x\).
+  Markov's inequality gives \(\Pr(R_i>x^8)\le1/4\).
+  \item \(\sum_{x<p\le x^{10}}1/p\le 2\log(x^{10})/\log x=20\) by (3).
+  Since \(\log(1-u)\ge-2u\) for \(0\le u\le1/2\),
+\end{enumerate}
+
+\[
+\Pr(\text{no }p\in(x,x^{10}]\text{ divides }y)
+        =\prod_{x<p\le x^{10}}(1-1/p)\ge e^{-40}\ge 2^{-80}.
+\]
+
+   Here \(\log 2\ge1/2\).
+
+The last test is independent of the first two tests together. Thus each
+block succeeds with probability at least \(2^{-81}\). Distinct blocks are
+independent since their prime sets are disjoint. For the count \(Z\) of
+successful blocks, \(\mu=\mathbb E Z\ge 4K\) and
+\(\operatorname{Var}(Z)\le\mu\). Therefore
+\[
+\Pr(Z<K)\le\Pr(|Z-\mu|\ge\mu/2)\le4/\mu\le1/K.
+\]
+This estimate requires only the expansion of the square of a finite sum
+and the pairwise independence of the block indicators. Among \(1,\ldots,n\)
+the count with \(Z<K\) is at most \(n/K+Q\le2n/K\) for \(n\ge N_K\), by full
+periods and a final incomplete period.
+
+
+\subsection{From a successful block to a divisor in \(D\)}
+
+
+Discard additionally the integers \(y<n/K\) and those divisible by some
+\(b^2\) with \(b>K\). These two exceptions cost at most \(n/K\) each, since
+\[
+\sum_{b>K}\lfloor n/b^2\rfloor \le n\sum_{b>K}\frac{1}{b(b-1)}=n/K.
+\]
+For a remaining \(y\), let \(b_y=\prod_{p\mid y}p^{\lfloor v_p(y)/2\rfloor}\).
+Then \(b_y^2\mid y\), so \(b_y\le K\). In particular
+\(\prod_{p\mid y} p^{v_p(y)-1}\le b_y^2\le K^2\).
+
+For a successful block form the full small-prime part and its complement
+\[
+a_i=\prod_{\substack{p\mid y\\p\le M_i}}p^{v_p(y)},\qquad d_i=y/a_i.
+\]
+The primes through \(M\) contribute at most \(M!\) to the product of distinct
+primes, those from \(M\) to \(x\) contribute at most \(x^8\), and the remaining
+part of the block has no primes dividing \(y\). Including the extra exponents,
+\[
+a_i\le K^2 M!x^8\le x^9.
+\]
+Now \(y\ge n/K>M_r\ge x^{10}\), so \(d_i>1\). Every prime divisor of \(d_i\)
+exceeds \(M_i=x^{10}\). As \(x\ge K\) we obtain
+\[
+n/d_i=(n/y)a_i\le Kx^9\le x^{10}<P^-(d_i).
+\]
+Hence \(d_i\in D\) and \(d_i\mid y\). Distinct successful blocks give distinct
+\(d_i\) because each later successful block contributes at least one new prime
+to its \(a_i\). This yields \(h_n(y)\ge Z\ge K\) for every nonexceptional \(y\),
+proving (2).
+
+
+\section{Exact minimax conclusion}
+
+
+In any play following the strategy, at most \(4n/K\) claimed numbers have
+\(h_n(y)<K\) by (2). There are at most \(4n/K\) others by (1).
+Thus \(K|A|\le8n\) for \(n\ge N_K\). The initial pool has size \(n-1\) when
+\(n\ge2\), and each legal move removes one element. With the specified fuel
+the recursion therefore reaches a terminal board or an empty pool. By
+backward induction the same upper bound holds for its value. At Prolonger
+nodes it holds for every legal child, and at Shortener nodes at least the
+prescribed child meets it. The definitions of maximum and minimum over
+the image of children give precisely this inference.
+
+For any proposed \(\varepsilon>0\) choose \(K\ge2\) with \(K>8/\varepsilon\).
+Then \(L(n)\le 8n/K<\varepsilon n\) for \textbf{every} \(n\ge N_K\). In particular
+\(L(n)=o(n)\) and the existential eventual lower bound in part (i) fails.
+For the integer reduction H2 take \(K>8k\) to contradict \(n\le kL(n)\).
+
+
+\section{Position-Invariant Formulation for Minimax Induction}
+
+
+Keep the definitions \(D=\{d\in[2,n]:dP^-(d)>n\}\), \(w_d=\lfloor n/d\rfloor\),
+\(h_n(y)=|\{d\in D:d\mid y\}|\). For a position with claimed set \(A\) and pool
+\([2,n]\setminus A\), require \(A\) primitive. Define
+\[
+T(A)=\{d\in D:\exists y\in A,\ d\mid y\},\qquad
+W(A)=\sum_{d\in T(A)} w_d,\qquad B(A)=\sum_{d\in D\cap A}w_d.
+\]
+Let \(\Phi(A)\) equal the largest \(w_d\) over legal moves in \(D\), taking zero
+for the empty set. The invariant at the two turns is
+\[
+\begin{array}{ll}
+\text{Prolonger (true)} & W(A)+2\Phi(A)\le n+3B(A),\\
+\text{Shortener (false)} & W(A)\le n+3B(A).
+\end{array}
+\]
+Initially \(A\) is empty, \(B=W=0\), and \(2\Phi\le n\). The cases \(n=0,1\) have
+no moves and satisfy this inequality as well.
+
+\begin{itemize}
+  \item **Any legal move \(x\)** produces \(A'=A\cup\{x\}\), with pool the complementary
+  set by erasing \(x\). The property of being primitive descends to subsets.
+  Hence the legal moves after the step form a subset of the previous legal
+  moves and \(\Phi(A')\le\Phi(A)\). Also \(B(A')\ge B(A)\).
+  \item \textbf{New divisors.} Every \(d\in F=T(A')\setminus T(A)\) divides \(x\) and is
+  legal at the old position. It divides no previous claim by definition and
+  cannot be divisible by any previous claim since that claim would divide
+  \(x\). In particular \(d\notin A\). The nesting lemma of Section 1 implies that \(F\) is a divisibility chain. If nonempty its least
+  element \(a\) gives \(\sum_{d\in F}w_d\le2w_a\le2\Phi(A)\). For an integer-only
+  proof use induction deleting the minimum. When a second minimum \(b\) exists,
+  \(b\ge2a\) implies \(2w_b\le w_a\), so the
+  remaining sum is at most \(w_a\). This proves
+  \(W(A')\le W(A)+2\Phi(A)\) in every case, which propagates the Prolonger
+  invariant to the Shortener invariant for \textbf{all} legal children.
+  \item \textbf{Shortener move.} If any legal \(d\in D\) exists take the smallest, \(x\).
+  Then \(F=\{x\}\), because every member of \(F\) is legal and divides \(x\),
+  and legality of \(x\) implies \(x\notin T(A)\). Thus the increments of
+  \(W\) and \(B\) both equal \(w_x=\Phi(A)\). If there is no legal \(d\in D\),
+  any legal move works, since \(F=\varnothing\) and the increments are zero.
+  In both cases
+\end{itemize}
+\[
+  W(A')+2\Phi(A')\le W(A)+3\Phi(A)\le n+3B(A').
+\]
+  This gives one legal child with the required Prolonger invariant whenever
+  the move set is nonempty.
+
+For any such position \(B(A)\le n\) since different elements of \(D\cap A\)
+have disjoint sets of multiples in \([1,n]\). Double counting gives
+\(\sum_{y\in A}h_n(y)\le W(A)\le4n\) regardless of turn. For a fixed \(K\ge2\)
+write \(E=\{y\in[1,n]:h_n(y)<K\}\). Thus \(K|A|\le K|E|+4n\).
+
+
+\subsection{Matching the Lean Game-Tree Recursion}
+
+
+For each natural fuel, prove by induction uniformly in the turn and the
+position satisfying the invariant that
+\[
+K\,\mathrm{gameValueAux}(\mathrm{fuel},\mathrm{turn},p)\le K|E|+4n.
+\]
+Fuel zero and an empty move set both return \(|A|\), already bounded above.
+For positive fuel and nonempty moves, the maximum of the finite image on
+a Prolonger turn is bounded because every element is bounded by induction.
+On a Shortener turn use the minimum's inequality against the image member
+arising from the prescribed legal move. This uses exactly the two branches
+of the local recursion. Specialize to the starting position and its pool
+cardinality. The induction actually gives the upper bound for any fuel.
+
+
+\section{Formal Verification in Lean 4 and Prior Work}
+
+
+The complete disproof of Theorem 1 (\texttt{OMA.disproof : ¬ (type\_of\% @Erdos872.erdos\_872.parts.i)}) has been formally verified in Lean 4 (\texttt{proofs/Erdos872.erdos\_872.parts.i.lean}, 42,821 bytes, 978 lines, 0 \texttt{sorry}s, 0 errors, 0 warnings) against \texttt{FormalConjectures.ErdosProblems.872} using only the three standard Lean axioms (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}). The pull request (\texttt{lefttosolve2/open-math-agents\\#285070}, LeftToSolve API receipt \texttt{seq=94182}, SHA-256 \texttt{747ada1c610b9a5e0a5c0e045c0993ac38ca75bda896d452b5518a02cb7a2b4f}) passed the official GitHub Actions \texttt{check} verification.
+
+In Lean 4, the game-theoretic upper bound (\texttt{game\_length\_bound}) is proved directly by induction on \texttt{fuel} using the turn-dependent position invariant of Section 5, and the elementary Chinese Remainder Theorem / disjoint-prime-block variance estimate (\texttt{exceptional\_bound}) shows \(K |E| \le 4n\) for \(n \ge N_K\) with purely finite sums and zero external asymptotic number theory.
+
+\textbf{Prior Work Context.} Earlier discussions on the Erd\H{o}s Problems forum (April--May 2026) developed Shortener strategies proving linear upper bounds strictly below \(n/2\) (including \(L(n) \le (23/48 + o(1))n\), formalized for \texttt{C}-respecting plays by Pommeret, and a claimed \(0.19n\) bound), which address the strong \((1-\varepsilon)n/2\) version (part (ii)). The result here establishes the strictly stronger asymptotic collapse \(L(n) = o(n)\), refuting even the weak linear lower bound \(\exists \varepsilon > 0,\; L(n) \ge \varepsilon n\) of part (i).
+
+\begin{thebibliography}{9}
+\bibitem{Bloom872}
+T.~F. Bloom, \emph{Erd\H{o}s Problems}, Problem~\#872 and Forum Thread~\#872, \url{https://www.erdosproblems.com/872}.
+
+\bibitem{FC872}
+Google DeepMind, \emph{Formal Conjectures}, \texttt{FormalConjectures/ErdosProblems/872.lean}, \url{https://github.com/google-deepmind/formal-conjectures}.
+\end{thebibliography}
+
+\end{document}
