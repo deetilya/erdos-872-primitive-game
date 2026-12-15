@@ -312,7 +312,7 @@ The complete disproof of Theorem 1 (\texttt{OMA.disproof : ¬ (type\_of\% @Erdos
 
 In Lean 4, the game-theoretic upper bound (\texttt{game\_length\_bound}) is proved directly by induction on \texttt{fuel} using the turn-dependent position invariant of Section 5, and the elementary Chinese Remainder Theorem / disjoint-prime-block variance estimate (\texttt{exceptional\_bound}) shows \(K |E| \le 4n\) for \(n \ge N_K\) with purely finite sums and zero external asymptotic number theory.
 
-\textbf{Prior Work Context.} Earlier discussions on the Erd\H{o}s Problems forum (April--May 2026) developed Shortener strategies proving linear upper bounds strictly below \(n/2\) (including \(L(n) \le (23/48 + o(1))n\), formalized for \texttt{C}-respecting plays by Pommeret, and a claimed \(0.19n\) bound), which address the strong \((1-\varepsilon)n/2\) version (part (ii)). The result here establishes the strictly stronger asymptotic collapse \(L(n) = o(n)\), refuting even the weak linear lower bound \(\exists \varepsilon > 0,\; L(n) \ge \varepsilon n\) of part (i).
+\textbf{Prior Work Context.} Earlier discussions on the Erd\H{o}s Problems forum (April--May 2026) developed Shortener strategies proving linear upper bounds strictly below \(n/2\) (including \(L(n) \le (23/48 + o(1))n\), formalized for \texttt{C}-respecting plays by Pommeret and completed for the full minimax value by Pauzner, and a claimed \(0.19n\) bound), which address the strong \((1-\varepsilon)n/2\) version (part (ii)). The sublinear collapse \(L(n) = o(n)\) disproving part (i) was previously proved and formalized in Lean~4 by Buddhdev~\cite{Buddhdev2026} (July 2026, via a robust envelope game and self-rough root-cone sweep), formalized against \texttt{FormalConjectures} by Leung~\cite{Leung2026} (December 1, 2026), and independently formalized via nested multiple-cone trees by sntntHb~\cite{sntntHb2026} (December 3, 2026). The proof in this paper was discovered independently and gives a markedly shorter greedy-strategy and charging-invariant argument for \(L(n) = o(n)\).
 
 \begin{thebibliography}{9}
 \bibitem{Bloom872}
@@ -320,6 +320,15 @@ T.~F. Bloom, \emph{Erd\H{o}s Problems}, Problem~\#872 and Forum Thread~\#872, \u
 
 \bibitem{FC872}
 Google DeepMind, \emph{Formal Conjectures}, \texttt{FormalConjectures/ErdosProblems/872.lean}, \url{https://github.com/google-deepmind/formal-conjectures}.
+
+\bibitem{Buddhdev2026}
+O.~Buddhdev, \emph{Erd\H{o}s Problem 872: the divisor-antichain game has \(o(n)\) guaranteed length}, Zenodo preprint (July 24, 2026), \url{https://doi.org/10.5281/zenodo.21545919}; Lean~4 formalization (July 30, 2026), \url{https://github.com/xa8zz/erdos-harness}.
+
+\bibitem{Leung2026}
+M.~Leung, \emph{Formal Lean 4 disproof of \texttt{erdos\_872.parts.i}}, \texttt{google-deepmind/formal-conjectures} PR~\#8872 (December 1, 2026), \url{https://github.com/google-deepmind/formal-conjectures/pull/8872}.
+
+\bibitem{sntntHb2026}
+sntntHb, \emph{Erd\H{o}s Problem \#872 Part (i) Disproof in Lean 4}, Zenodo (December 3, 2026), \url{https://doi.org/10.5281/zenodo.24775985}.
 \end{thebibliography}
 
 \end{document}

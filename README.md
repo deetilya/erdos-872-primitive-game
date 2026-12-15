@@ -34,7 +34,14 @@ Discovered and formalized independently from scratch using a structured two-phas
 
 ## Prior & Independent Work
 
-Earlier discussions on the Erdős Problems forum (April–May 2026) constructed Shortener strategies giving linear upper bounds strictly below $n/2$ (such as $(23/48 + o(1))n$, formalized for `C`-respecting plays by Pommeret, and a claimed $0.19n$ bound), addressing the strong $(1-\varepsilon)n/2$ formulation (part (ii)). The proof here establishes the strictly stronger sublinear collapse $L(n) = o(n)$, disproving part (i) as well.
+Earlier discussions on the Erdős Problems forum (April–May 2026) constructed Shortener strategies giving linear upper bounds strictly below $n/2$ (such as $(23/48 + o(1))n$, formalized for `C`-respecting plays by Pommeret and completed for the full minimax game value by Ilia Pauzner in `google-deepmind/formal-conjectures#7054`, and a claimed $0.19n$ bound), addressing the strong $(1-\varepsilon)n/2$ formulation (part (ii)).
+
+The sublinear collapse $L(n) = o(n)$ disproving part (i) was previously announced and formalized in Lean 4 via different constructions:
+- **Om Buddhdev (July 24–30, 2026):** *Erdős Problem 872: the divisor-antichain game has $o(n)$ guaranteed length* ([DOI: 10.5281/zenodo.21545919](https://doi.org/10.5281/zenodo.21545919); [erdosproblems.com proof claim](https://www.erdosproblems.com/forum/thread/872/proof-claims)), using a robust envelope game with self-rough root-cone sweeping and density recursion $c_b \le c_{b+1}/2$, with an axiom-free Lean 4 formalization completed July 30, 2026 in [`xa8zz/erdos-harness`](https://github.com/xa8zz/erdos-harness/tree/97547e629bb72716c9e3ab789f9e95d40cbe3c0b/erdos-872/lean/r177_verification).
+- **Mira Leung (December 1, 2026):** [`google-deepmind/formal-conjectures#8872`](https://github.com/google-deepmind/formal-conjectures/pull/8872), formalizing Buddhdev's proof against `Erdos872.erdos_872.parts.i` with an elementary covering bound.
+- **sntntHb (December 3–4, 2026):** [`sntntHb/erdos-872-lean4`](https://github.com/sntntHb/erdos-872-lean4) ([DOI: 10.5281/zenodo.24775985](https://doi.org/10.5281/zenodo.24775985)), an independent Lean 4 disproof using a multi-level nested multiple-cone tree.
+
+The proof in this repository was discovered and formalized independently and provides a markedly shorter (978-line) greedy strategy and charging-invariant proof of $L(n) = o(n)$.
 
 ## Citation
 
